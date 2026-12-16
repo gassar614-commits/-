@@ -20,11 +20,18 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          api-level: 34
+          build-tools: 34.0.0
 
       - name: Build Debug APK
         run: |
-          gradle wrapper --gradle-version 8.5
-          ./gradlew assembleDebug
+          chmod +x ./gradlew || true
+          if [ ! -f "./gradlew" ]; then
+            gradle wrapper --gradle-version 8.5
+            chmod +x ./gradlew
+          fi
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
